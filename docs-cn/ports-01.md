@@ -1,4 +1,4 @@
-# ComfyUI\_Cutoff · 接线图册
+# Cutoff · 接线图册
 
 [返回节点索引](../README.md#catalog)
 
@@ -15,15 +15,7 @@
 
 工作流标识 `BNK_CutoffBasePrompt`　·　菜单 `conditioning/cutoff`
 
-```mermaid
-flowchart LR
-    N["Cutoff Base Prompt"]
-    A["text · STRING<br/>clip · CLIP"] -->|必填| N
-    N -->|输出| Z["CLIPREGION"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Cutoff Base Prompt · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -37,15 +29,7 @@ flowchart LR
 
 工作流标识 `BNK_CutoffRegionsToConditioning`　·　菜单 `conditioning/cutoff`
 
-```mermaid
-flowchart LR
-    N["Cutoff Regions To Conditioning"]
-    A["clip_regions · CLIPREGION<br/>mask_token · STRING<br/>strict_mask · FLOAT<br/>start_from_masked · FLOAT"] -->|必填| N
-    N -->|输出| Z["CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Cutoff Regions To Conditioning · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -61,15 +45,7 @@ flowchart LR
 
 工作流标识 `BNK_CutoffRegionsToConditioning_ADV`　·　菜单 `conditioning/cutoff`
 
-```mermaid
-flowchart LR
-    N["Cutoff Regions To Conditioning (ADV)"]
-    A["clip_regions · CLIPREGION<br/>mask_token · STRING<br/>strict_mask · FLOAT<br/>start_from_masked · FLOAT<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Cutoff Regions To Conditioning (ADV) · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -87,15 +63,7 @@ flowchart LR
 
 工作流标识 `BNK_CutoffSetRegions`　·　菜单 `conditioning/cutoff`
 
-```mermaid
-flowchart LR
-    N["Cutoff Set Regions"]
-    A["clip_regions · CLIPREGION<br/>region_text · STRING<br/>target_text · STRING<br/>weight · FLOAT"] -->|必填| N
-    N -->|输出| Z["CLIPREGION"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Cutoff Set Regions · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
