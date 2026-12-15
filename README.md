@@ -1,47 +1,59 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Cutoff · 为多主体提示词中的对象分别指定属性"></h1>
+# Cutoff
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-在提示词中指定修饰词应作用的文本片段，减少多个主体之间颜色或属性的混用。先写完整提示词，再逐组指定区域文本与目标词，最后编码成采样条件。
+## 简介
 
-## 使用示例
+在提示词中指定修饰词应作用的文本片段，减少多个主体之间颜色或属性的混用。
 
-![写入多主体提示词 → 指定目标词组 → 设置修饰词权重 → 编码为采样条件](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 将修饰词限定在指定的提示词片段
+- 为每组目标词单独设置权重
+- 提供基础与高级条件编码节点
+
+<a name="catalog"></a>
+
+[查看全部 4 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>为多个主体分别指定属性</summary>
+
+相关节点　[Cutoff Base Prompt](docs-cn/ports-01.md#node-1) · [Cutoff Set Regions](docs-cn/ports-01.md#node-4) · [Cutoff Regions To Conditioning](docs-cn/ports-01.md#node-2)
+
+![为多个主体分别指定属性](docs-cn/art/workflow.svg)
+
+![Cutoff Base Prompt 接线图](docs-cn/art/node-001.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+在画布上添加 [Cutoff Base Prompt](docs-cn/ports-01.md#node-1)。
+
+当画面里有多个主体时，先写出完整提示词，再为每个主体指定目标词组和修饰词。例如，分别约束两件衣服的颜色，减少串色。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.4**　·　**4** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-cutoff-offline@1.0.4 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **Cutoff Base Prompt**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `Cutoff Set Regions`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [Cutoff Base Prompt](docs-cn/ports-01.md#node-1) | `BNK_CutoffBasePrompt` | 2 / 0 | `CLIPREGION` |
-| [Cutoff Regions To Conditioning](docs-cn/ports-01.md#node-2) | `BNK_CutoffRegionsToConditioning` | 4 / 0 | `CONDITIONING` |
-| [Cutoff Regions To Conditioning (ADV)](docs-cn/ports-01.md#node-3) | `BNK_CutoffRegionsToConditioning_ADV` | 6 / 0 | `CONDITIONING` |
-| [Cutoff Set Regions](docs-cn/ports-01.md#node-4) | `BNK_CutoffSetRegions` | 4 / 0 | `CLIPREGION` |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
